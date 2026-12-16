@@ -36,6 +36,10 @@ export const homeContent: Record<string, HomeFileEntry> = {
 		description:
 			"React app fetching data and rendering charts with ApexCharts.",
 	},
+	"projects/triply.md": {
+		description:
+			"React app to create and plan trips.",
+	},
 	"work-experience/power-technology.md": {
 		dateStart: "06.2026",
 		dateEnd: null,

@@ -13,7 +13,7 @@ import {
 	Key,
 	SquareArrowOutUpRight,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ProjectType } from "consts";
 import { badgeSx } from "config/badge-style";
@@ -28,22 +28,58 @@ export function ProjectView({ project }: ProjectViewProps) {
 	const theme = useTheme();
 	const { t } = useTranslation();
 	const { lang } = useLanguage();
-	const [imageIndex, setImageIndex] = useState(0);
+	const [imageIndex, setImageIndex] = useState(
+		project.images.length > 1 ? 1 : 0,
+	);
+	const [isTransitioning, setIsTransitioning] = useState(true);
+	const [isPaused, setIsPaused] = useState(false);
 
 	const images = project.images;
+	const hasMultipleImages = images.length > 1;
+	const carouselImages = useMemo(
+		() =>
+			hasMultipleImages ? [images[images.length - 1], ...images, images[0]] : images,
+		[hasMultipleImages, images],
+	);
 	const features =
 		project.keyFeatures[lang] ?? project.keyFeatures["en-EN"] ?? [];
 	const description = project.description[lang] ?? project.description["en-EN"];
 	const longDescription =
 		project.longDescription[lang] ?? project.longDescription["en-EN"];
-	const showCarouselArrows = images.length > 1;
+	const showCarouselArrows = hasMultipleImages;
+
+	useEffect(() => {
+		if (!hasMultipleImages || isPaused) {
+			return;
+		}
+
+		const interval = window.setInterval(() => {
+			setImageIndex((index) => index + 1);
+		}, 5000);
+
+		return () => window.clearInterval(interval);
+	}, [hasMultipleImages, isPaused]);
+
+	const handleTransitionEnd = () => {
+		if (imageIndex === 0) {
+			setIsTransitioning(false);
+			setImageIndex(images.length);
+			window.requestAnimationFrame(() => setIsTransitioning(true));
+		}
+
+		if (imageIndex === images.length + 1) {
+			setIsTransitioning(false);
+			setImageIndex(1);
+			window.requestAnimationFrame(() => setIsTransitioning(true));
+		}
+	};
 
 	const handlePrev = () => {
-		setImageIndex((index) => (index - 1 + images.length) % images.length);
+		setImageIndex((index) => index - 1);
 	};
 
 	const handleNext = () => {
-		setImageIndex((index) => (index + 1) % images.length);
+		setImageIndex((index) => index + 1);
 	};
 
 	return (
@@ -60,6 +96,10 @@ export function ProjectView({ project }: ProjectViewProps) {
 			}}
 		>
 			<Box
+				onMouseEnter={() => setIsPaused(true)}
+				onMouseLeave={() => setIsPaused(false)}
+				onFocus={() => setIsPaused(true)}
+				onBlur={() => setIsPaused(false)}
 				sx={{
 					position: "relative",
 					width: "100%",
@@ -71,22 +111,38 @@ export function ProjectView({ project }: ProjectViewProps) {
 							? theme.palette.grey[300]
 							: theme.palette.grey[500]
 					}`,
+					backgroundColor: theme.palette.background.paper,
 					"&:hover .carousel-arrow": {
 						opacity: 1,
 					},
 				}}
 			>
 				<Box
-					component="img"
-					src={images[imageIndex]}
-					alt={t("project::previewAlt", { title: project.title })}
 					sx={{
-						width: "100%",
+						display: "flex",
+						width: `${carouselImages.length * 100}%`,
 						height: "100%",
-						objectFit: "cover",
-						display: "block",
+						transform: `translateX(-${(imageIndex * 100) / carouselImages.length}%)`,
+						transition: isTransitioning ? "transform 0.55s ease-in-out" : "none",
 					}}
-				/>
+					onTransitionEnd={handleTransitionEnd}
+				>
+					{carouselImages.map((image, index) => (
+						<Box
+							component="img"
+							key={`${image}-${index}`}
+							src={image}
+							alt={t("project::previewAlt", { title: project.title })}
+							sx={{
+								width: `${100 / carouselImages.length}%`,
+								height: "100%",
+								flexShrink: 0,
+								objectFit: "contain",
+								display: "block",
+							}}
+						/>
+					))}
+				</Box>
 				{showCarouselArrows && (
 					<>
 						<IconButton

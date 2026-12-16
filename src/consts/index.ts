@@ -6,7 +6,12 @@ import moviemark1 from "assets/images/moviemark/moviemark_1.png";
 import moviemark2 from "assets/images/moviemark/moviemark_2.png";
 import moviemark3 from "assets/images/moviemark/moviemark_3.png";
 import moviemark4 from "assets/images/moviemark/moviemark_4.png";
-import portfolioBackground from "assets/images/banner_linkedIn.png";
+import triply1  from "assets/images/triply/triply_1.jpg";
+import triply2  from "assets/images/triply/triply_2.jpg";
+import triply3  from "assets/images/triply/triply_3.jpg";
+import triply4  from "assets/images/triply/triply_4.jpg";
+import triply5  from "assets/images/triply/triply_5.jpg";
+import triply6  from "assets/images/triply/triply_6.jpg";
 
 export type WorkExperienceEntryType = {
 	companyName: string;
@@ -635,6 +640,67 @@ export const projects: ProjectType[] = [
 		],
 		startDate: "2022",
 	},
+	{
+		title: "Triply",
+		sidebarName: "triply.md",
+		description: {
+			"pl-PL":
+				"Inteligentna aplikacja do planowania podróży, która wykorzystuje AI do tworzenia spersonalizowanych planów zwiedzania, wyszukiwania atrakcji i organizowania całego wyjazdu w jednym miejscu.",
+			"en-EN":
+				"An intelligent travel planning application that uses AI to create personalized itineraries, discover attractions, and organize entire trips in one place.",
+		},
+		longDescription: {
+			"pl-PL":
+				"Triply to aplikacja do kompleksowego planowania podróży, zaprojektowana z myślą o uproszczeniu organizacji wyjazdów. Użytkownik opisuje swoją podróż, określa preferencje i otrzymuje wygenerowany przez AI plan zwiedzania, uwzględniający lokalne atrakcje, warunki pogodowe oraz optymalną kolejność odwiedzania miejsc.\n\nAplikacja łączy generowanie planów podróży z geolokalizacją, wyszukiwaniem atrakcji, grupowaniem pobliskich miejsc i planowaniem harmonogramu. Każdy dzień podróży można przeglądać na interaktywnej mapie oraz osi czasu, a w razie potrzeby regenerować lub ręcznie modyfikować jego zawartość.\n\nTriply oferuje również zarządzanie budżetem, możliwość zapisywania podróży, eksplorowania dostępnych inspiracji oraz asystenta AI Ask Triply, który pozwala zadawać pytania dotyczące planowanego wyjazdu. Aplikacja obsługuje zarówno użytkowników gościnnych, jak i zapisane podróże, z uwzględnieniem limitów generowania dla niezalogowanych użytkowników.",
+			"en-EN":
+				"Triply is a comprehensive travel planning application designed to simplify the process of organizing trips. Users describe their journey, define their preferences, and receive an AI-generated itinerary that takes into account local attractions, weather conditions, and an optimized order of visits.\n\nThe application combines AI-powered itinerary generation with geolocation, attraction discovery, nearby place clustering, and schedule optimization. Each travel day can be explored through an interactive map and timeline, with the ability to regenerate individual days or manually adjust the itinerary.\n\nTriply also provides budget management, trip saving, travel inspiration through the Explore section, and an AI assistant called Ask Triply, which allows users to ask questions about their planned journey. The application supports both guest users and saved trips, with generation limits for users who are not signed in.",
+		},
+		images: [triply1, triply2,triply3,triply4, triply5, triply6],
+		keyFeatures: {
+			"pl-PL": [
+				"Generowanie spersonalizowanych planów podróży z wykorzystaniem AI.",
+				"Wyszukiwanie lokalnych atrakcji turystycznych na podstawie lokalizacji.",
+				"Integracja z danymi pogodowymi i geokodowaniem.",
+				"Grupowanie pobliskich atrakcji i optymalizacja kolejności zwiedzania.",
+				"Interaktywna mapa oraz oś czasu prezentująca plan podróży.",
+				"Regenerowanie poszczególnych dni planu bez konieczności tworzenia całej podróży od nowa.",
+				"Ręczna edycja harmonogramu i zarządzanie odwiedzonymi miejscami.",
+				"Zarządzanie budżetem i kosztami podróży.",
+				"Ask Triply - asystent AI odpowiadający na pytania dotyczące podróży.",
+				"Zapisywanie podróży i odkrywanie inspiracji w sekcji Explore.",
+				"Tryb gościa z ograniczoną liczbą generowanych podróży.",
+			],
+			"en-EN": [
+				"AI-powered generation of personalized travel itineraries.",
+				"Discovery of local tourist attractions based on geographic location.",
+				"Integration with weather data and geocoding services.",
+				"Clustering nearby attractions and optimizing sightseeing routes.",
+				"Interactive map and timeline for visualizing travel plans.",
+				"Regeneration of individual travel days without recreating the entire trip.",
+				"Manual itinerary editing and visited-place management.",
+				"Travel budget and expense management.",
+				"Ask Triply - an AI assistant for answering travel-related questions.",
+				"Saving trips and discovering travel inspiration through the Explore section.",
+				"Guest mode with limited trip generation.",
+			],
+		},
+		technologies: [
+			"React",
+			"TypeScript",
+			"Vite",
+			"Node.js",
+			"REST API",
+			"AI / LLM",
+			"OpenRouter",
+			"Geoapify",
+			"Weather API",
+			"Geolocation",
+			"Cloudflare Workers",
+			"Render",
+		],
+		codeUrl: "https://github.com/GrzegorzWitkowsk1/Triply",
+		demoUrl: "https://triply-web.grzegorz-witkowski.workers.dev/login",
+	}
 ];
 
 export const settings = {
